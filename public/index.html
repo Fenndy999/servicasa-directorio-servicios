@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiCasa - Directorio de Servicios</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icono">⌂</div>
+            <h2>Servi<span>Casa</span></h2>
+            <p>Servicios a Domicilio</p>
+        </div>
+
+        <nav>
+            <button class="menu-item activo" id="menuDirectorio">👥 Directorio</button>
+            <button class="menu-item" id="menuAgregar">➕ Agregar Profesional</button>
+            <button class="menu-item" id="menuCategorias">🏷 Categorías</button>
+            <button class="menu-item" id="menuContactos">⭐ Mis Contactos</button>
+            <button class="menu-item" id="menuSolicitudes">💬 Solicitudes</button>
+            <button class="menu-item" id="menuConfiguracion">⚙ Configuración</button>
+        </nav>
+
+        <div class="perfil-lateral">
+            <div class="avatar-pequeno" id="avatarLateral">U</div>
+
+            <div>
+                <strong id="nombreLateral">Usuario</strong>
+                <span>Ver perfil</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <main class="contenido">
+
+        <header class="encabezado">
+
+            <div>
+                <h1>Directorio de Servicios a Domicilio</h1>
+                <p>Encuentra profesionales confiables para tu hogar</p>
+            </div>
+
+            <div class="usuario">
+                <div class="usuario-icono">👤</div>
+                <span id="nombreSuperior">Usuario</span>
+                <span>⌄</span>
+            </div>
+
+        </header>
+
+        <section id="seccionDirectorio">
+
+            <section class="controles">
+
+                <div class="buscador">
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="buscar"
+                        placeholder="Buscar por nombre, servicio o empresa..."
+                    >
+                </div>
+
+                <button id="btnAgregarPrincipal" class="btn-principal">
+                    + Agregar Profesional
+                </button>
+
+            </section>
+
+            <section class="categorias">
+
+                <button class="categoria activa" data-categoria="">Todos</button>
+                <button class="categoria" data-categoria="Plomería">💧 Plomería</button>
+                <button class="categoria" data-categoria="Electricidad">⚡ Electricidad</button>
+                <button class="categoria" data-categoria="Mecánica">🔧 Mecánica</button>
+                <button class="categoria" data-categoria="Jardinería">🌱 Jardinería</button>
+                <button class="categoria" data-categoria="Pintura">🖌 Pintura</button>
+
+            </section>
+
+            <section id="panelCategorias" class="panel-extra oculto">
+
+                <div class="panel-extra-cabecera">
+
+                    <div>
+                        <h2>Categorías de Servicios</h2>
+                        <p>Selecciona una categoría para ver los profesionales disponibles.</p>
+                    </div>
+
+                    <button id="cerrarCategorias">✕</button>
+
+                </div>
+
+                <div class="grid-categorias">
+
+                    <button class="tarjeta-categoria" data-categoria="Plomería">
+                        <span>🚰</span>
+                        <strong>Plomería</strong>
+                        <small>Ver profesionales</small>
+                    </button>
+
+                    <button class="tarjeta-categoria" data-categoria="Electricidad">
+                        <span>⚡</span>
+                        <strong>Electricidad</strong>
+                        <small>Ver profesionales</small>
+                    </button>
+
+                    <button class="tarjeta-categoria" data-categoria="Mecánica">
+                        <span>🔧</span>
+                        <strong>Mecánica</strong>
+                        <small>Ver profesionales</small>
+                    </button>
+
+                    <button class="tarjeta-categoria" data-categoria="Jardinería">
+                        <span>🌱</span>
+                        <strong>Jardinería</strong>
+                        <small>Ver profesionales</small>
+                    </button>
+
+                    <button class="tarjeta-categoria" data-categoria="Pintura">
+                        <span>🖌️</span>
+                        <strong>Pintura</strong>
+                        <small>Ver profesionales</small>
+                    </button>
+
+                    <button class="tarjeta-categoria" data-categoria="">
+                        <span>🧰</span>
+                        <strong>Todos</strong>
+                        <small>Ver directorio completo</small>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section id="formularioPanel" class="formulario-panel oculto">
+
+                <div class="formulario-cabecera">
+                    <h2 id="tituloFormulario">Agregar profesional</h2>
+                    <button id="cerrarFormulario">✕</button>
+                </div>
+
+                <input type="hidden" id="servicioId">
+
+                <div class="grid-formulario">
+
+                    <div>
+                        <label>Nombre</label>
+                        <input type="text" id="nombre">
+                    </div>
+
+                    <div>
+                        <label>Teléfono</label>
+                        <input type="text" id="telefono">
+                    </div>
+
+                    <div>
+                        <label>Correo</label>
+                        <input type="email" id="correo">
+                    </div>
+
+                    <div>
+                        <label>Servicio</label>
+                        <input type="text" id="servicio">
+                    </div>
+
+                    <div>
+                        <label>Empresa</label>
+                        <input type="text" id="empresa">
+                    </div>
+
+                    <div>
+                        <label>Zona</label>
+                        <input type="text" id="zona">
+                    </div>
+
+                    <div class="campo-completo">
+                        <label>Notas</label>
+                        <textarea id="notas"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="botones-formulario">
+
+                    <button id="btnCancelar" class="btn-secundario">
+                        Cancelar
+                    </button>
+
+                    <button id="btnGuardar" class="btn-principal">
+                        Guardar
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="tabla-contenedor">
+
+                <div class="fila encabezado-tabla">
+                    <div>Profesional</div>
+                    <div>Servicio</div>
+                    <div>Contacto</div>
+                    <div>Empresa</div>
+                    <div>Zona</div>
+                    <div>Acciones</div>
+                </div>
+
+                <div id="listaServicios"></div>
+
+            </section>
+
+            <div class="pie-tabla">
+
+                <span id="contador">
+                    Mostrando 0 profesionales
+                </span>
+
+                <div class="paginacion">
+                    <button>‹</button>
+                    <button class="pagina-activa">1</button>
+                    <button>›</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section id="panelSolicitudes" class="solicitudes-panel oculto">
+
+            <div class="solicitudes-encabezado">
+
+                <div>
+                    <h2>Solicitudes de Servicios</h2>
+                    <p>Registra y administra las solicitudes realizadas por los clientes.</p>
+                </div>
+
+                <button id="btnNuevaSolicitud" class="btn-principal">
+                    + Nueva Solicitud
+                </button>
+
+            </div>
+
+            <section id="formularioSolicitud" class="formulario-panel oculto">
+
+                <div class="formulario-cabecera">
+                    <h2>Nueva solicitud</h2>
+                    <button id="cerrarSolicitud">✕</button>
+                </div>
+
+                <div class="grid-formulario">
+
+                    <div>
+                        <label>Nombre del cliente</label>
+                        <input type="text" id="solicitudNombre">
+                    </div>
+
+                    <div>
+                        <label>Teléfono</label>
+                        <input type="text" id="solicitudTelefono">
+                    </div>
+
+                    <div>
+                        <label>Servicio requerido</label>
+
+                        <select id="solicitudServicio">
+                            <option value="">Seleccionar servicio</option>
+                            <option value="Plomería">Plomería</option>
+                            <option value="Electricidad">Electricidad</option>
+                            <option value="Mecánica">Mecánica</option>
+                            <option value="Jardinería">Jardinería</option>
+                            <option value="Pintura">Pintura</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+
+                    </div>
+
+                    <div>
+                        <label>Zona</label>
+                        <input type="text" id="solicitudZona">
+                    </div>
+
+                    <div class="campo-completo">
+                        <label>Descripción</label>
+                        <textarea id="solicitudDescripcion"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="botones-formulario">
+
+                    <button id="cancelarSolicitud" class="btn-secundario">
+                        Cancelar
+                    </button>
+
+                    <button id="guardarSolicitud" class="btn-principal">
+                        Guardar Solicitud
+                    </button>
+
+                </div>
+
+            </section>
+
+            <div id="listaSolicitudes" class="lista-solicitudes"></div>
+
+        </section>
+
+        <section id="panelConfiguracion" class="configuracion-panel oculto">
+
+            <div class="configuracion-encabezado">
+
+                <div>
+                    <h2>Configuración</h2>
+                    <p>Personaliza algunas opciones del sistema.</p>
+                </div>
+
+            </div>
+
+            <div class="configuracion-grid">
+
+                <div class="configuracion-tarjeta">
+
+                    <h3>Perfil</h3>
+                    <p>Cambia el nombre que aparece en la interfaz.</p>
+
+                    <label>Nombre de usuario</label>
+
+                    <input
+                        type="text"
+                        id="configNombre"
+                        placeholder="Usuario"
+                    >
+
+                    <button id="guardarConfiguracion" class="btn-principal">
+                        Guardar cambios
+                    </button>
+
+                </div>
+
+                <div class="configuracion-tarjeta">
+
+                    <h3>Mis Contactos</h3>
+
+                    <p>
+                        Elimina todos los profesionales guardados como favoritos.
+                    </p>
+
+                    <button id="limpiarFavoritos" class="btn-peligro">
+                        Limpiar favoritos
+                    </button>
+
+                </div>
+
+                <div class="configuracion-tarjeta">
+
+                    <h3>Solicitudes</h3>
+
+                    <p>
+                        Elimina todas las solicitudes guardadas en este navegador.
+                    </p>
+
+                    <button id="limpiarSolicitudes" class="btn-peligro">
+                        Limpiar solicitudes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

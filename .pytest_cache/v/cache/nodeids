@@ -1,0 +1,12 @@
+[
+  "tests/test_busqueda.py::test_buscar_profesional",
+  "tests/test_categorias.py::test_filtrar_categoria_plomeria",
+  "tests/test_configuracion.py::test_cambiar_nombre_usuario",
+  "tests/test_consulta.py::test_consultar_profesionales",
+  "tests/test_edicion.py::test_editar_profesional",
+  "tests/test_eliminar.py::test_eliminar_profesional",
+  "tests/test_favoritos.py::test_agregar_a_mis_contactos",
+  "tests/test_registro.py::test_registrar_profesional",
+  "tests/test_solicitudes.py::test_cambiar_estado_solicitud",
+  "tests/test_solicitudes.py::test_crear_solicitud"
+]
